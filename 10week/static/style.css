@@ -1,0 +1,8 @@
+body { font-family: sans-serif; margin: 2rem; background: #f5f6f8; }
+main { max-width: 420px; margin: auto; background: white;
+       padding: 1.5rem; border-radius: 12px;
+       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+strong { font-size: 1.6rem; }
+button { padding: 0.6rem 1.2rem; margin-right: 0.5rem;
+         font-size: 1rem; cursor: pointer; }
+#message { margin-top: 1rem; color: #444; min-height: 1.2em; }

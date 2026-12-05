@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raspberry Pi 환경 모니터</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>Raspberry Pi 환경 모니터</h1>
+  <p>온도: <strong id="temperature">--</strong> °C</p>
+  <p>습도: <strong id="humidity">--</strong> %</p>
+  <p>센서: <span id="sensor-status">INIT</span></p>
+  <p>갱신: <time id="updated-at">--</time></p>
+  <button data-state="on">LED ON</button>
+  <button data-state="off">LED OFF</button>
+  <p>LED: <span id="led-state">-</span> / 모드: <span id="mode">-</span></p>
+  <p id="message" aria-live="polite"></p>
+</main>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>
