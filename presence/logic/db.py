@@ -33,3 +33,18 @@ def log_event(kind, ts=None):
     with get_conn() as c:
         c.execute("INSERT INTO event_log (ts, kind) VALUES (?,?)",
                   (ts or time.time(), kind))
+
+def init_raw():
+    with get_conn() as c:
+        c.execute("""CREATE TABLE IF NOT EXISTS raw_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ts REAL NOT NULL,
+            pir INTEGER NOT NULL,
+            radar INTEGER NOT NULL,
+            scenario TEXT)""")
+
+
+def log_raw(pir, radar, scenario=None, ts=None):
+    with get_conn() as c:
+        c.execute("INSERT INTO raw_log (ts, pir, radar, scenario) VALUES (?,?,?,?)",
+                  (ts or time.time(), pir, radar, scenario))
