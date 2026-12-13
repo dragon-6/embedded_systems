@@ -127,12 +127,11 @@ def status():
     conn = sqlite3.connect(DB_PATH)
 
     last = conn.execute("SELECT ts, new_state FROM state_log ORDER BY id DESC LIMIT 1").fetchone()
-    prev = conn.execute("SELECT new_state FROM state_log WHERE ts<? ORDER BY id DESC LIMIT 1",
-                        (midnight,)).fetchone()
     rows = conn.execute("SELECT ts, new_state FROM state_log WHERE ts>=? ORDER BY id",
                         (midnight,)).fetchall()
 
-    segs, cur_state, cur_t = [], (prev[0] if prev else None), midnight
+    # 오늘 첫 상태 변화부터만 계산한다. 그 전(센서가 꺼져 있던 시간)은 빈 공간으로 둔다.
+    segs, cur_state, cur_t = [], None, None
     for ts, st in rows:
         if cur_state in PRESENT:
             segs.append((cur_t, ts))
